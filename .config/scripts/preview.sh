@@ -1,4 +1,4 @@
-#!/usr/bin/dash
+#!/bin/dash
 
 drawKitty() {
     case "$1" in
@@ -91,7 +91,7 @@ main() {
         local w=78
         local h=78
 
-        checkExtension 
+        checkExtension
         checkMimeType
         ;;
     rg)

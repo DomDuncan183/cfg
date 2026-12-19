@@ -18,7 +18,3 @@
         url = https://github.com/tmux-plugins/tmux-resurrect
         shallow = true
 
-[submodule ".config/nvim"]
-        path = .config/nvim
-        url = git@github.com:DomDuncan183/nvim.git
-        shallow = true

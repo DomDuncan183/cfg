@@ -7,3 +7,10 @@ build/arch/**/*.gz
 build/arch/**/*.zip
 build/arch/**/*.zst
 build/arch/**/*.xz
+.DS_Store
+.zsh_history
+.zsh_sessions/
+.zcompcache/
+/.config/starship.toml.old
+/.config/starship.toml.old1
+/.config/tmux/bak/

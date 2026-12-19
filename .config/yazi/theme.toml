@@ -1,0 +1,6 @@
+[flavor]
+dark = "catppuccin-mocha"
+
+[mgr]
+border_symbol = " "
+border_style  = { fg = "#7f849c" }
