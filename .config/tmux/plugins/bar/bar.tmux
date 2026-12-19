@@ -42,7 +42,7 @@ main() {
     set status-left-length "100"
     set status-right-length "100"
 
-    host=$(buildStatus "pink" "#{host_short}" "󰣇  ")
+    host=$(buildStatus "pink" "#{host_short}" "  ")
     sessionName=$(buildStatus "#{?client_prefix,red,green}" "#{session_name}" "  ")
     windowName=$(buildStatus "blue" "#{window_name}" "  ")
     time=$(buildStatus "magenta" "%Y-%m-%d %H:%M" "  ")
@@ -50,7 +50,13 @@ main() {
     set status-left ""
     set status-right "$host$sessionName$windowName$time"
 
-    windowStatus=$(buildWindow "#2e2e38" "blue" "#{pane_current_path}" "#{window_index}")
+    color1="#2e2e38"
+    color2="#{?window_active,yellow,blue}"
+    text="#(ps -o comm= -t #{pane_tty} | tail -1)"
+    idx="#{window_index}"
+
+    windowStatus=$(buildWindow "$color1" "$color2" "$text" "$idx")
+
     setw window-status-format "$windowStatus"
     setw window-status-current-format "$windowStatus"
 

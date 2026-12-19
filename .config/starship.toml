@@ -1,57 +1,153 @@
-format="""\
+format = """
+[](purple)\
 $os\
-[](fg:cyan bg:blue)\
 $username\
-[](fg:blue bg:green)\
+[](bg:blue fg:purple)\
 $directory\
-[](fg:green bg:purple)\
+[](fg:blue bg:green)\
 $git_branch\
 $git_commit\
 $git_state\
 $git_status\
 $git_metrics\
-[ ](fg:purple)\
+[](fg:green bg:red)\
+$c\
+$cpp\
+$cmake\
+$golang\
+$gradle\
+$java\
+$nodejs\
+$python\
+$rust\
+$lua\
+$swift\
+[](fg:red bg:#fec0ca)\
+$time\
+[ ](fg:#fec0ca)\
+$status\
+$line_break\
+$character\
 """
 
-[os]
+[username]
+show_always = true
+style_user = "fg:black bg:purple"
+style_root = "fg:black bg:purple"
+format = '[$user ]($style)'
 disabled = false
-format = "[ $symbol ]($style)"
-style = "fg:black bg:cyan"
+
+[os]
+format = '[ $symbol ]($style)'
+style = "fg:black bg:purple"
+disabled = false
 
 [os.symbols]
 Macos = " "
 
-[username]
-show_always = true
-format = "[ $user ]($style)"
-style_user = "fg:black bg:blue"
-
-[hostname]
-ssh_only = false
-format = "[@$hostname ](fg:black bg:blue)"
-
 [directory]
-format = "[ $path ]($style)"
-style = "fg:black bg:green"
+style = "fg:black bg:blue"
+format = '[ $path ]($style)'
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
 
 [git_branch]
-format = "[ $symbol$branch ]($style)"
-style = "fg:black bg:purple"
-
-[git_commit]
-format = '[\($hash$tag\) ]($style)'
-style = "fg:black bg:purple"
+symbol = ""
+style = "fg:black bg:green"
+format = '[ $symbol $branch ]($style)'
 
 [git_status]
-format = '[\[$all_status$ahead_behind\]](fg:black bg:purple)'
-deleted="×"
+style = "fg:black bg:green"
+format = '[$all_status$ahead_behind ]($style)'
+deleted = "×"
+
+[git_commit]
+style = "fg:black bg:green"
+format = '[\($hash$tag\) ]($style)'
+
+[git_state]
+style = "fg:black bg:green"
+format = '[ $state( $progress_current/$progress_total) ]($style)'
 
 [git_metrics]
-added_style = "fg:bold black bg:purple"
-deleted_style = "fg:bold black bg:purple"
-format = '[ +$added]($added_style)[ -$deleted ]($deleted_style)'
 disabled = false
+added_style = "fg:bold black bg:green"
+deleted_style = "fg:bold black bg:green"
+format = '([+$added]($added_style))([ -$deleted ]($deleted_style))'
+
+[c]
+symbol = " "
+style = "fg:black bg:red"
+format = '[ $symbol ($version) ]($style)'
+
+[cpp]
+symbol = " "
+style = "fg:black bg:red"
+format = '[ $symbol ($version) ]($style)'
+
+[cmake]
+symbol = " "
+style = "fg:black bg:red"
+format = '[ $symbol ($version) ]($style)'
+
+[golang]
+symbol = " "
+style = "fg:black bg:red"
+format = '[ $symbol ($version) ]($style)'
+
+[gradle]
+style = "fg:black bg:red"
+format = '[ $symbol ($version) ]($style)'
+
+[java]
+symbol = " "
+style = "fg:black bg:red"
+format = '[ $symbol ($version) ]($style)'
+
+[nodejs]
+symbol = ""
+style = "fg:black bg:red"
+format = '[ $symbol ($version) ]($style)'
+
+[python]
+symbol = " "
+style = "fg:black bg:red"
+# Name of an active venv appears in parentheses; otherwise show the Python version.
+format = '[ $symbol($version)( \($virtualenv\)) ]($style)'
+
+[rust]
+symbol = ""
+style = "fg:black bg:red"
+format = '[ $symbol ($version) ]($style)'
+
+[lua]
+symbol = " "
+style = "fg:black bg:red"
+format = '[ $symbol ($version) ]($style)'
+
+[swift]
+symbol = " "
+style = "fg:black bg:red"
+format = '[ $symbol ($version) ]($style)'
+
+[time]
+disabled = false
+time_format = "%R" # Hour:Minute
+style = "fg:black bg:#fec0ca"
+format = '[ $time ]($style)'
+
+[status]
+disabled = false
+symbol = ' '
+# Only displayed after a failed command; exit code helps diagnose errors.
+format = '[$symbol$status ]($style)'
 
 [character]
-success_symbol = "[  ](fg:green bg:black)"
-error_symbol = "[  ](fg:red bg:black)"
+success_symbol = "[❯](green)"
+error_symbol = "[❯](green)"

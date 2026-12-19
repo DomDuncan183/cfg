@@ -8,7 +8,7 @@ set previewer ~/.config/lf/scripts/pv.sh
 set cleaner ~/.config/lf/scripts/cleaner.sh
 
 cmd on-select &{{
-    lf -remote "send $id set statfmt \"$(eza -ld --color=always "$f")\""
+    lf -remote "send $id set user_statfmt \"$(eza -ld --color=always "$f" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 }}
 
 cmd trash %trash -- $fx
@@ -26,7 +26,7 @@ cmd on-cd &{{
 }}
 
 cmd fzf_jump ${{
-    res="$(fd --hidden --exclude .git . | fzf --preview "$HOME/.config/scripts/preview.sh fzf {} 20 20")"
+    res="$(fd --hidden --exclude .git . | fzf -e --preview "$HOME/.config/scripts/preview.sh fzf {} 20 20")"
     if [ -n "$res" ]; then
         if [ -d "$res" ]; then
             cmd="cd"
@@ -41,7 +41,8 @@ cmd rg_search ${{
     rg="rg -i -. --line-number --with-filename --no-heading --color=always"
     res="$(
         $rg "" | \
-        fzf --ansi \
+        fzf -e\
+            --ansi \
             --delimiter ":" \
             --preview "$HOME/.config/scripts/preview.sh rg {1} {2}" \
             --preview-window "+{2}+3/2" \
